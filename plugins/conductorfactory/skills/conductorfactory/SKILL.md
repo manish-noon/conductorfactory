@@ -136,16 +136,25 @@ running, say the prompts apply from its next tick and new scripts after a stop a
    first. If it fails, report its message; when it says the runs belong to another Factory home,
    ask the user whether that home is gone before running `<run> start --takeover`. If `watcherPid` is set, a Coordinator is already
    running here: say so and stop.
-2. Put this workspace (the Factory home) in the factory's sidebar section: `ListSections`; create
-   the section named `<run> config conductor.section` if it is missing; `MoveWorkspacesToSection`
-   with this workspace's id (`WhoAmI`). Then start the Coordinator in its **own chat**, so this one
-   stays clean: with Conductor's `CreateSession` in this workspace, title `Factory Coordinator`, and the printed
-   `coordinatorMessage` as its message, word for word. If a `Factory Coordinator` chat already
-   exists and is idle, send it that message instead. Without Conductor's session tools, become
-   the Coordinator in this chat: read the file the message names and follow it.
-3. Tell the user: the workspace this ran in is the **Factory home** (don't archive it: its
-   `.context/factory/state.json` is the factory's memory), and adding the queue label to an issue
-   is what starts work.
+2. Start the Coordinator only in the factory's own workspace, never as a new chat (tab) in a
+   workspace made for other work: its checkout and branch belong to that work.
+   **Restarting:** if a Factory home already exists (a `<github login>/conductor-factory-home`
+   workspace from `ListWorkspaces`, or the home step 1 named as owning the runs), restart **there**:
+   its `.context/factory/state.json` holds the runs in flight, and a new workspace would start
+   with empty state and refuse them as another home's. Run `<run> start` in that workspace and
+   `CreateSession` in it (title `Factory Coordinator`) with the printed `coordinatorMessage`; if an
+   idle `Factory Coordinator` chat is there, send it the message instead. Then skip to step 3.
+   **First start** (no Factory home yet): `conductorfactory/` must be on the base branch first (the
+   new worktree is cut from it); if it is not, tell the user to commit and merge it, and stop.
+   `ListSections`; create the section named `<run> config conductor.section` if it is missing. Then `CreateWorkspace` with
+   `name: "<github login>/conductor-factory-home"`, `baseBranch: <run> config git.baseBranch`,
+   `sectionId` that section, and `firstSession` titled `Factory Coordinator` whose message is:
+   `Start the factory Coordinator: run conductorfactory/run start in this workspace, then read conductorfactory/prompts/coordinator.md and follow it.`
+   Without Conductor's workspace tools, become the Coordinator in this chat: read
+   `conductorfactory/prompts/coordinator.md` and follow it.
+3. Tell the user, with the new workspace's link: that workspace is the **Factory home** (don't
+   archive it: its `.context/factory/state.json` is the factory's memory), and adding the queue
+   label to an issue is what starts work.
 
 ### `/conductorfactory stop`
 

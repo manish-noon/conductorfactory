@@ -249,8 +249,12 @@ conductorfactory/run stop     # stop routing work; start continues where it stop
 1. In a Conductor workspace of this repository, run `conductorfactory/run start`. It checks
    `conductorfactory/project.md`, makes sure the labels exist on GitHub and prints a
    `coordinatorMessage`.
-2. Open a **new chat** in that workspace and send that message as its first message, word for
-   word. An agent does this with Conductor's `CreateSession` tool (title `Factory Coordinator`).
+2. Start the Coordinator only in the factory's own workspace, never as a chat in a workspace made
+   for other work. **Restarting:** if a Factory home already exists (`<your login>/conductor-factory-home`),
+   run step 1 there and send the message as a new chat in it; its state holds the runs in flight.
+   **First start:** create that workspace from the base branch (Conductor's `CreateWorkspace` tool,
+   first session titled `Factory Coordinator`) and have its first message run step 1 there and then
+   follow the Coordinator prompt.
    That chat becomes the Coordinator: it follows
    [`conductorfactory/prompts/coordinator.md`](./conductorfactory/prompts/coordinator.md), starts
    the watcher and creates a workspace with Builder, Verifier and Reviewer chats for each queued issue.

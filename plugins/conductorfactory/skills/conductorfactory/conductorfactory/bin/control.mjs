@@ -74,7 +74,7 @@ const commands = {
       coordinatorMessage: `Start the factory Coordinator: read ${prompt} and follow it.`,
       next: s.watcherPid
         ? "Nothing to do."
-        : "Send coordinatorMessage as the first message of a new Conductor chat in this workspace, then add the queue label to an issue.",
+        : "Start the Coordinator only in the factory's own workspace, never in a workspace made for other work. If this is the existing Factory home, send coordinatorMessage as a new chat here (its state holds the runs in flight). If no Factory home exists yet, CreateWorkspace one (name <login>/conductor-factory-home, base branch) whose first message runs conductorfactory/run start there and then follows conductorfactory/prompts/coordinator.md. Then add the queue label to an issue.",
     };
   },
 };
