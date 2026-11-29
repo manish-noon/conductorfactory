@@ -136,11 +136,17 @@ running, say the prompts apply from its next tick and new scripts after a stop a
    first. If it fails, report its message; when it says the runs belong to another Factory home,
    ask the user whether that home is gone before running `<run> start --takeover`. If `watcherPid` is set, a Coordinator is already
    running here: say so and stop.
-2. Start the Coordinator in a **new, dedicated Conductor workspace**, never as a new chat (tab) in
-   this or any other existing workspace: this workspace's checkout and branch belong to whatever
-   it was made for. `conductorfactory/` must be on the base branch first (the new worktree is cut
-   from it); if it is not, tell the user to commit and merge it, and stop. `ListSections`; create
-   the section named `<run> config conductor.section` if it is missing. Then `CreateWorkspace` with
+2. Start the Coordinator only in the factory's own workspace, never as a new chat (tab) in a
+   workspace made for other work: its checkout and branch belong to that work.
+   **Restarting:** if a Factory home already exists (a `<github login>/conductor-factory-home`
+   workspace from `ListWorkspaces`, or the home step 1 named as owning the runs), restart **there**:
+   its `.context/factory/state.json` holds the runs in flight, and a new workspace would start
+   with empty state and refuse them as another home's. Run `<run> start` in that workspace and
+   `CreateSession` in it (title `Factory Coordinator`) with the printed `coordinatorMessage`; if an
+   idle `Factory Coordinator` chat is there, send it the message instead. Then skip to step 3.
+   **First start** (no Factory home yet): `conductorfactory/` must be on the base branch first (the
+   new worktree is cut from it); if it is not, tell the user to commit and merge it, and stop.
+   `ListSections`; create the section named `<run> config conductor.section` if it is missing. Then `CreateWorkspace` with
    `name: "<github login>/conductor-factory-home"`, `baseBranch: <run> config git.baseBranch`,
    `sectionId` that section, and `firstSession` titled `Factory Coordinator` whose message is:
    `Start the factory Coordinator: run conductorfactory/run start in this workspace, then read conductorfactory/prompts/coordinator.md and follow it.`
